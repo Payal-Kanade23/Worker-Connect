@@ -5,11 +5,15 @@ function LoadProfile() {
     const { user } = useAuth();
 
 if (!user) {
-  return <div>Loading...</div>;
+  return <div >Loading...</div>;
 }
-console.log("user:::",user)
-return <Profile user={user} />;
-  
+return(
+
+<div className='bg-[#F0FAF9]'>
+<Profile user={user} />;
+  </div>
+)
+
 }
 
 export default LoadProfile;

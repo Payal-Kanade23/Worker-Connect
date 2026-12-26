@@ -2,14 +2,20 @@ import bcrypt from "bcrypt";
 import pg from "pg";
 import dotenv from "dotenv";
 
-dotenv.config({
-     path: "../.env",
-});
+dotenv.config();
 
 const { Pool } = pg;
 
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error(
+    "DATABASE_URL is missing. Check your .env path and variable name."
+  );
+}
+
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString,
 });
 
 async function seedAdmin() {

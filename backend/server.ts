@@ -13,6 +13,7 @@ import bookRoutes from "./routes/bookRoutes.js"
 import paymentRouter from "./routes/payment.js"
 import webhookRouter from "./routes/webhookRoutes.js"
 import notificationRouter from "./routes/notificationRoutes.js"
+import chatRoute from "./routes/chatRoute.js"
 const app = express();
 
 
@@ -44,7 +45,7 @@ app.use(
     notificationRouter
 );
 
-app.get('/', (req, res) => res.send('Worker Connect API running'));
+app.use("/api",chatRoute)
 
 // Verifies the DB is actually reachable at startup, instead of finding out
 // on the first real request.

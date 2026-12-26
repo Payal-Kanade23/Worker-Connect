@@ -1,4 +1,13 @@
 @import "tailwindcss";
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+}
 @theme {
   --color-charcoal: #1B1F1D;
   --color-paper: #F7F5F1;

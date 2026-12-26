@@ -1,25 +1,27 @@
-import { Outlet, useLocation } from "react-router-dom";
+// src/layouts/AppLayout.tsx
+import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
-import Sidebar from "./Sidebar";
+import { useAuth } from "../context/authContext";
+import Chatbot from "./Chatbot";
+import Chat from "./Chat";
+function AppLayout() {
+  // replace with your logged-in user state/context
+   const {user} = useAuth();
 
-function DashboardLayout() {
-  const location = useLocation();
-  const hideSidebar = location.pathname == "/login" || location.pathname == "/register" || location.pathname == "/";
 
-  return (
-    <>
- <Navbar/>
-      {/* Sidebar */}
-      {!hideSidebar && <Sidebar />}
+   return (
+    <div >
+      <Navbar user={user}/>
 
-      {/* Main content */}
-        <div className=" px-4 py-6 sm:px-6 lg:px-8">
-          <Outlet />
-        </div>
-    </>
-     
-    
+      <main >
+        <Outlet />
+        <div className="fixed bottom-6 right-6 z-50">
+          <Chat/>
+          </div>
+
+      </main>
+    </div>
   );
 }
 
-export default DashboardLayout;
+export default AppLayout;

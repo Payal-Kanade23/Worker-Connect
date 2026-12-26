@@ -16,7 +16,6 @@ export async function getAmountDueForBooking(bookingId: number, userId: string) 
   );
 
   const b = rows[0];
-  console.log("aomount...........",b)
   if (!b) throw new Error("BOOKING_NOT_FOUND");
   if (b.payment_status === "paid") throw new Error("ALREADY_PAID");
   // Adjust to your flow: e.g. only allow payment once the worker accepted

@@ -22,7 +22,7 @@ export default function RequestCard({ item, role, onPay, onView,onInvoice,onPaym
     <div className="w-[300px] flex flex-col shrink-0 snap-center rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-2">
         <h3 className="text-base font-semibold text-gray-900 leading-snug">
-          Service request'
+          Service request
         </h3>
         <StatusBadge status={item?.status} />
       </div>
@@ -60,6 +60,15 @@ export default function RequestCard({ item, role, onPay, onView,onInvoice,onPaym
             {role === 'customer' && isPayable && !isPaymentSuccess &&
              <PayButton onSuccess={() =>  onPaymentSuccess() } label={item.total_amount.toString()} bookingId={Number(item.id)}/>
 
+              
+         } 
+         {role === 'worker' && isPayable &&
+ <button
+            onClick={() => onView(item)}
+            className="w-full rounded-lg border border-gray-300 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 active:scale-[0.98] transition"
+          >
+            View request
+          </button>
               
          } 
 

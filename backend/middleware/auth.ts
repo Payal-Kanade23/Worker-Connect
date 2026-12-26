@@ -5,7 +5,7 @@ import type { JwtPayload, UserRole } from '../type/types.js';
 export function authenticate(req: Request, res: Response, next: NextFunction): void {
 
   const token = req.cookies.access_token;
-  console.log(token)
+  
   if (!token) {
     res.status(401).json({ error: 'Not authenticated' });
     return;

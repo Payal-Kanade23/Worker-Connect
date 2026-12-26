@@ -3,12 +3,12 @@ import { pool } from "../config/db.js";
 import {
     verifyRazorpayWebhookSignature
 } from "../utils/razorpayVerify.js";
-
+import { logActivity } from "../models/ActivityLogger.js";
 export async function razorpayWebhook(
     req: Request,
     res: Response
 ): Promise<void> {
-    console.log("*************")
+  
 
     const signature = req.headers["x-razorpay-signature"];
 
@@ -61,7 +61,6 @@ export async function razorpayWebhook(
   const payment = event.payload?.payment?.entity;
   const razorpayPaymentId = payment.id;
 const eventId = `${event.event}:${razorpayPaymentId}`;
-console.log("Event Type:", eventType);
 
 if (!eventType) {
     res.status(400).json({
@@ -81,16 +80,12 @@ if (
 }
 
 
-console.log("Payment:", payment);
 
 if (!payment) {
     throw new Error("Payment information missing");
 }
 
-const razorpayOrderId = payment.order_id;
 
-console.log("Razorpay Payment ID:", razorpayPaymentId);
-console.log("Razorpay Order ID:", razorpayOrderId);
 
 
     const client = await pool.connect();
@@ -112,7 +107,7 @@ console.log("Razorpay Order ID:", razorpayOrderId);
             [eventId]
         );
 
-        console.log("1--------",existingEvent)
+      
         if (existingEvent.rowCount) {
 
             await client.query("ROLLBACK");
@@ -153,6 +148,7 @@ console.log("Razorpay Order ID:", razorpayOrderId);
         const payment =
             event.payload?.payment?.entity;
 
+            console.log(";;;;;;;;;;;;;",typeof(payment.id))
         if (!payment) {
             throw new Error(
                 "Payment information missing"
@@ -246,8 +242,8 @@ console.log("Razorpay Order ID:", razorpayOrderId);
                 weePayment.id
             ]
         );
-
-        console.log("2222222222222222222222222",weePayment.booking_id)
+       
+        console.log(weePayment.booking_id)
         await client.query(
             `
             UPDATE booking_request
@@ -277,7 +273,7 @@ console.log("Razorpay Order ID:", razorpayOrderId);
     [weePayment.booking_id]
 );
 
-        console.log("4---------",bookingResult)
+      
         if (!bookingResult.rowCount) {
             throw new Error(
                 "Booking not found"
@@ -301,7 +297,7 @@ console.log("Razorpay Order ID:", razorpayOrderId);
         "Payment Received",
         `Customer has paid for booking #${booking.id}. Your payment will be settled by WeeConnect.`,
         booking.id,
-        razorpayPaymentId
+        weePayment.id
     ]
 );
 
@@ -319,8 +315,31 @@ console.log("Razorpay Order ID:", razorpayOrderId);
             `,
             [eventId]
         );
+         await client.query(
+            `
+            UPDATE webhook_events
+            SET razorpay_payment_id=$1 , razorpay_order_id=$2
+            WHERE event_id = $3
+            `,
+            [razorpayPaymentId,razorpayOrderId,eventId]
+        );
 
         await client.query("COMMIT");
+
+         logActivity({
+                          userId: req.jwtUser?.id ?? null,
+                          userEmail: req.jwtUser?.email ?? null,
+                          action:"Payment webhook applied",
+                          entityType:"razorpay",
+                          entityId: req.jwtUser?.id,
+                          description: `${req.method} ${req.originalUrl}`,
+                          ipAddress: req.ip,
+                          userAgent: req.get('user-agent'),
+                          metadata: {
+                            params: req.params,
+                            query: req.query,
+                          },
+                        });
 
         res.status(200).json({
             received: true
@@ -328,7 +347,7 @@ console.log("Razorpay Order ID:", razorpayOrderId);
 
     } catch (error) {
 
-        console.log("5........",error)
+       
         await client.query("ROLLBACK");
 
         console.error(

@@ -257,7 +257,6 @@ function AllRequest() {
       setLoading(true);
       const res = await getBookRequest();
       setRequest(res.data.filter((item) => item.status === 'pending'));
-            console.log("=================",request)
 
       setPrevRequest(res.data.filter((item) => item.status !== 'pending'));
     } catch (error) {
@@ -291,7 +290,6 @@ function AllRequest() {
 
   useEffect(() => {
     fetchRequest();
-                console.log("=================",request)
 
   }, []);
 
@@ -301,53 +299,84 @@ function AllRequest() {
     : 'Track the work you\u2019ve sent out.';
 
   return (
-    <div className="min-h-screen bg-ink font-body text-slate">
-      <div className="mx-auto max-w-2xl px-5 py-10">
-        <button onClick={()=>{
-  navigate(-1)
-}}>
-  ← Back
-</button>
+    <div className="min-h-screen bg-[#172729] font-body text-[#E5EEEE]">
+  <div className="mx-auto max-w-5xl px-5 py-10">
+        <button
+      onClick={() => navigate(-1)}
+      className="mb-7 inline-flex items-center gap-2 rounded-lg border border-[#405456] bg-[#263638] px-4 py-2 text-sm font-medium text-[#B8D0CE] transition hover:border-[#0D9488] hover:bg-[#304547] hover:text-white"
+    >
+      ← Back
+    </button>
+
         <header className="mb-8">
-          <p className="text-xs text-slate">{user?.name ? `Welcome, ${user.name}` : 'Welcome'}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold text-black">{heading}</h1>
-          <p className="mt-1 text-sm text-slate">{subheading}</p>
+          <p className="text-xs font-medium text-[#6FCBC0]">
+        {user?.name ? `Welcome, ${user.name}` : "Welcome"}
+      </p>
+
+      <h1 className="mt-1 font-display text-2xl font-semibold text-white">
+        {heading}
+      </h1>
+
+      <p className="mt-1 text-sm text-[#9BAFAF]">
+        {subheading}
+      </p>
         </header>
 
-        <div className="relative mb-6 flex gap-6 border-b border-panel-line">
-          <button
-            onClick={() => setTab('open')}
-            className={`pb-3 font-display text-sm font-semibold ${tab === 'open' ? 'text-slate' : 'text-gray-400' }`}
-          >
-            Open requests {request.length > 0 && <span className="text-amber">({request.length})</span>}
-          </button>
-          <button
-            onClick={() => setTab('history')}
-            className={`pb-3 font-display text-sm font-semibold ${tab === 'history' ? 'text-slate' :'text-gray-400' }`}
-          >
-            Recent updates
-          </button>
-          <span
-            className="absolute bottom-0 left-0 h-0.5 w-28 bg-amber transition-transform duration-300 ease-out motion-reduce:transition-none"
-            style={{ transform: `translateX(${tab === 'open' ? 0 : 148}px)` }}
-          />
+         <div className="relative mb-6 flex gap-6 border-b border-[#405456]">
+
+      <button
+        onClick={() => setTab("open")}
+        className={`pb-3 font-display text-sm font-semibold transition-colors ${
+          tab === "open"
+            ? "text-[#6FCBC0]"
+            : "text-[#829595] hover:text-white"
+        }`}
+      >
+        Open requests{" "}
+        {request.length > 0 && (
+          <span className="ml-1 rounded-full bg-[#0D9488]/20 px-2 py-0.5 text-xs text-[#6FCBC0]">
+            {request.length}
+          </span>
+        )}
+      </button>
+
+      <button
+        onClick={() => setTab("history")}
+        className={`pb-3 font-display text-sm font-semibold transition-colors ${
+          tab === "history"
+            ? "text-[#6FCBC0]"
+            : "text-[#829595] hover:text-white"
+        }`}
+      >
+        Recent updates
+      </button>
+            <span
+        className="absolute bottom-0 left-0 h-0.5 w-28 rounded-full bg-[#0D9488] shadow-[0_0_8px_rgba(13,148,136,0.5)] transition-transform duration-300 ease-out motion-reduce:transition-none"
+        style={{
+          transform: `translateX(${tab === "open" ? 0 : 148}px)`,
+        }}
+      />
         </div>
 
-        {tab === 'open' && (
-          <div className="space-y-3">
-            {loading && (
-              <>
-                <TicketSkeleton />
-                <TicketSkeleton />
-              </>
-            )}
+       {tab === "open" && (
+      <div className="space-y-3">
 
-            {!loading && request.length === 0 && (
-              <div className="rounded-md border border-dashed border-panel-line p-8 text-center">
-                <p className="font-display text-sm font-semibold text-slate">Nothing waiting on the board</p>
-               
-              </div>
-            )}
+        {loading && (
+          <>
+            <TicketSkeleton />
+            <TicketSkeleton />
+          </>
+        )}
+
+        {!loading && request.length === 0 && (
+          <div className="rounded-xl border border-dashed border-[#405456] bg-[#263638] p-8 text-center">
+            <p className="font-display text-sm font-semibold text-[#D4E4E2]">
+              Nothing waiting on the board
+            </p>
+          </div>
+        )}
+
+           
 
             {!loading &&
               request.map((item, index) => (
@@ -376,16 +405,24 @@ function AllRequest() {
           </div>
         )}
 
-        {tab === 'history' && (
-          <div className="rounded-md bg-panel p-5">
-            {prevRequest.length === 0 ? (
-              <p className="text-sm text-slate">No past activity yet.</p>
-            ) : (
-              prevRequest.map((item, index) => (
-                <TimelineEntry key={item.id} request={item} isWorker={isWorker} isLast={index === prevRequest.length - 1} />
-              ))
-            )}
-          </div>
+        {tab === "history" && (
+      <div className="rounded-xl border border-[#405456] bg-[#263638] p-5 shadow-sm">
+
+        {prevRequest.length === 0 ? (
+          <p className="text-sm text-[#9BAFAF]">
+            No past activity yet.
+          </p>
+        ) : (
+          prevRequest.map((item, index) => (
+            <TimelineEntry
+              key={item.id}
+              request={item}
+              isWorker={isWorker}
+              isLast={index === prevRequest.length - 1}
+            />
+          ))
+        )}
+      </div>
         )}
       </div>
     </div>

@@ -9,12 +9,13 @@ export const addRequest = async(currentUser:string,workerId:string,bookingDate:s
     `SELECT id from customer_profiles WHERE user_id = $1`,[currentUser]
   )
 
+  
+
   if(!customerRes){
      await client.query('ROLLBACK')
     throw {status:404 , message:"Customer slot not found"}
   }
   const customerId = customerRes.rows[0].id;
-  console.log("customer id:",customerId)
 
   const info = await client.query(
     `SELECT w.hourly_rate 
@@ -45,8 +46,8 @@ export const addRequest = async(currentUser:string,workerId:string,bookingDate:s
 
     const bookingRes = await client.query(
   `INSERT INTO booking_request
-    (customer_id, worker_id, booking_date, status, total_amount, description, time_slot_id)
-   VALUES ($1, $2, $3, 'pending', $4, $5, $6)
+    (customer_id, worker_id, booking_date, status, total_amount, description, time_slot_id )
+   VALUES ($1, $2, $3, 'pending', $4, $5, $6 )
    RETURNING id, status, total_amount`,
   [
     customerId,
@@ -55,7 +56,8 @@ export const addRequest = async(currentUser:string,workerId:string,bookingDate:s
    
     totalAmount,
     description,
-    timeSlotId
+    timeSlotId,
+   
   ]
 );
 
@@ -94,7 +96,7 @@ export const addRequest = async(currentUser:string,workerId:string,bookingDate:s
       );
     }
 
-    throw new Error("Duplicate booking record.");
+    throw new Error("Duplicate booking record. Request for the same booking is already exists.");
   }
 
   throw error;
@@ -108,6 +110,9 @@ export const findRequestByCustomer = async(customer_id:string)=>{
     const res = await client.query(`
       SELECT 
       br.*,
+      t.start_time ,
+    t.end_time,
+   
       cu.name AS customer_name,
       wu.name AS worker_name
   FROM booking_request br
@@ -123,11 +128,15 @@ export const findRequestByCustomer = async(customer_id:string)=>{
 
   JOIN users wu
       ON wp.user_id = wu.id
+  
+  JOIN time_slot t
+    ON br.time_slot_id = t.id
+
+
 
   WHERE br.customer_id = $1 `,[customer_id])
 
   
-      console.log("booking_req",res)
     return res.rows;
 
   }catch(error){
@@ -143,6 +152,9 @@ export const findRequestForWorker = async(worker_id:string)=>{
     
   SELECT 
     br.*,
+    t.start_time ,
+    t.end_time,
+    
     wu.name AS worker_name,
     cu.name AS customer_name
   FROM booking_request br
@@ -158,6 +170,11 @@ export const findRequestForWorker = async(worker_id:string)=>{
 
   JOIN users wu
     ON wp.user_id = wu.id
+
+  JOIN time_slot t
+    ON br.time_slot_id = t.id
+
+  
 
   WHERE br.worker_id = $1
   `,
@@ -199,8 +216,7 @@ export const setRejectRequest = async(booking_id:string, reason:string)=>{
      const res = await client.query(`
       UPDATE booking_request SET status=$1 , rejection_reason=$2 WHERE id = $3 RETURNING status , total_amount`,["rejected",reason,booking_id])
 
-     
-    
+      
       return res.rows[0];
 
       
@@ -239,7 +255,7 @@ export const findAllRequestForWorker = async(worker_id:string)=>{
   WHERE br.worker_id = $1
   `,
   [worker_id])
-      console.log("booking_req",res)
+   
 
     return res.rows;
 
@@ -265,7 +281,7 @@ export const findBookRequestByBId = async(book_id:string):Promise<BookRequest>=>
   WHERE id = $1
   `,
   [book_id])
-      console.log("booking_req",res)
+    
 
     return res.rows[0];
 

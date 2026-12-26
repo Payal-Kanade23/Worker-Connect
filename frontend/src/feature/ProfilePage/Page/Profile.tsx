@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import {  useNavigate } from "react-router-dom";
 import type { CurrentUser } from "../../../context/authContext";
-
+import { LocationMap } from "../../../ui/LocationMap";
 
 interface ProfileProps {
   user: CurrentUser;
@@ -52,19 +52,23 @@ const Profile: React.FC<ProfileProps> = ({ user }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="mx-auto max-w-6xl space-y-6">
-<button onClick={()=>{
-  navigate(-1)
-}}>
-  ← Back
-</button>
+<div className="mx-auto flex max-w-6xl items-start gap-5 ">
+
+    <button
+      onClick={() => navigate(-1)}
+      className="mt-1 inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#CBD5D5] bg-white px-4 py-2 text-sm font-medium text-[#344548] transition hover:border-[#0D9488] hover:bg-[#E6F4F2]"
+    >
+      ← Back
+    </button>
+
+    <div className="min-w-0 flex-1">
+     
+
+    
+     
         {/* ================= PROFILE HEADER ================= */}
-        <div className="overflow-hidden rounded-2xl bg-white shadow-sm border border-gray-100">
-
-          {/* Cover */}
-          <div className="h-32 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500" />
-
+       <div className="overflow-hidden rounded-2xl border border-teal-950/10 bg-white m-5 shadow-sm">
+<div className="h-32 bg-gradient-to-r from-[#12302f] via-[#0f766e] to-[#14b8a6]" />
           <div className="px-6 pb-6">
 
             <div className="-mt-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -81,34 +85,35 @@ const Profile: React.FC<ProfileProps> = ({ user }) => {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <User className="h-10 w-10 text-gray-500" />
+                   <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-teal-100 shadow-md">
+  <User className="h-10 w-10 text-[#0f766e]" />
+</div>
                   )}
                 </div>
 
                 <div className="flex items-center gap-3">
   <button
-    onClick={() => navigate("/profile/edit")}
-    className="rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700"
-  >
-    Edit Profile
-  </button>
+  onClick={() => navigate("/profile/edit")}
+  className="rounded-lg bg-[#0f766e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#115e59]"
+>
+  Edit Profile
+</button>
 </div>
 
                 <div className="pb-1">
-                  <h1 className="text-2xl font-bold text-gray-900">
-                    {user.name}
-                  </h1>
+                <h1 className="text-2xl font-bold text-[#1f2933]">
+  {user.name}
+</h1>
 
                   <div className="mt-1 flex items-center gap-2">
-                    <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold capitalize text-purple-700">
-                      {user.role}
-                    </span>
-
+                    <span className="rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold capitalize text-[#0f766e]">
+  {user.role}
+</span>
                     {user.is_active && (
-                      <span className="flex items-center gap-1 text-sm text-green-600">
-                        <span className="h-2 w-2 rounded-full bg-green-500" />
-                        Active
-                      </span>
+                     <span className="flex items-center gap-1 text-sm text-[#0f766e]">
+  <span className="h-2 w-2 rounded-full bg-[#14b8a6]" />
+  Active
+</span>
                     )}
                   </div>
                 </div>
@@ -116,36 +121,26 @@ const Profile: React.FC<ProfileProps> = ({ user }) => {
 
               {/* Worker Rating */}
               {isWorker && (
-                <div className="flex items-center gap-3 rounded-xl bg-yellow-50 px-5 py-3">
-
-                  <Star className="h-7 w-7 fill-yellow-400 text-yellow-400" />
-
-                  <div>
-                    <p className="text-lg font-bold text-gray-900">
-                      {user.rating_avg ?? "0.0"}
-                    </p>
-
-                    
-                  </div>
-
-                </div>
+               <div className="flex items-center gap-3 rounded-xl bg-teal-50 px-5 py-3">
+  <Star className="h-7 w-7 fill-[#f59e0b] text-[#f59e0b]" />
+  <p className="text-lg font-bold text-[#1f2933]">
+    {user.rating_avg ?? "0.0"}
+  </p>
+</div>
               )}
             </div>
           </div>
         </div>
 
         {/* ================= COMMON INFORMATION ================= */}
-        <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-
+<section className="rounded-2xl border border-teal-950/10 bg-white p-6 m-5 shadow-sm">
           <div className="mb-5 flex items-center gap-3">
-            <div className="rounded-lg bg-purple-100 p-2">
-              <User className="h-5 w-5 text-purple-600" />
-            </div>
+           <div className="rounded-lg bg-teal-100 p-2">
+  <User className="h-5 w-5 text-[#0f766e]" />
+</div>
 
             <div>
-              <h2 className="text-lg font-semibold text-gray-900">
-                Personal Information
-              </h2>
+            <h2 className="text-lg font-semibold text-gray-900">Personal Information</h2>
 
               <p className="text-sm text-gray-500">
                 Your basic account information
@@ -196,13 +191,11 @@ const Profile: React.FC<ProfileProps> = ({ user }) => {
 
         {/* ================= WORKER INFORMATION ================= */}
         {isWorker && (
-          <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-
+<section className="rounded-2xl border border-teal-950/10 bg-white p-6 m-5 shadow-sm">
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-lg bg-blue-100 p-2">
-                <Briefcase className="h-5 w-5 text-blue-600" />
-              </div>
-
+              <div className="rounded-lg bg-teal-100 p-2">
+  <Briefcase className="h-5 w-5 text-[#0f766e]" />
+</div>
               <div>
                 <h2 className="text-lg font-semibold text-gray-900">
                   Professional Information
@@ -269,12 +262,11 @@ const Profile: React.FC<ProfileProps> = ({ user }) => {
         )}
 
         {/* ================= LOCATION ================= */}
-        <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-
+<section className="rounded-2xl border border-teal-950/10 bg-white p-6 m-5 shadow-sm">
           <div className="mb-6 flex items-center gap-3">
-            <div className="rounded-lg bg-pink-100 p-2">
-              <MapPin className="h-5 w-5 text-pink-600" />
-            </div>
+           <div className="rounded-lg bg-teal-100 p-2">
+  <MapPin className="h-5 w-5 text-[#0f766e]" />
+</div>
 
             <div>
               <h2 className="text-lg font-semibold text-gray-900">
@@ -316,14 +308,34 @@ const Profile: React.FC<ProfileProps> = ({ user }) => {
                   : "Not available"
               }
             />
+             <div className="md:col-span-3">
+                                     <LocationMap latitude={user.latitude} longitude={user.longitude} />
 
-          </div>
+            </div>
+
+
+          
+        </div>
+           
         </section>
 
       
 
       </div>
-    </div>
+    
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+   
   );
 };
 

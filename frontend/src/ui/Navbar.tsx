@@ -1,85 +1,296 @@
-import { Feather, Search ,Plus, Bell, Accessibility } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { Link } from 'react-router-dom';
-const ACCENT = {
-  text: "text-white",
-  bg: "bg-black",
-  bgHover: "hover:bg-emerald-700",
-  ring: "ring-emerald-600/15",
-  soft: "bg-emerald-50",
+import { useState } from "react";
+import {
+  Bell,
+  ChevronDown,
+  Menu,
+  Search,
+  LogIn,
+  LogOut,
+  Send,
+  X,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { useAuth, type CurrentUser } from "../context/authContext";
+import logo from "../assets/work-connect-icon-line-illustration-vector.jpg"
+
+
+
+type HorizontalNavbarProps = {
+  user?: CurrentUser | null ;
+  notificationCount?: number;
 };
-const MONOGRAM_GRADIENTS = [
-  "from-emerald-500 to-teal-600",
-  "from-violet-500 to-indigo-600",
-  "from-amber-500 to-orange-600",
-  "from-rose-500 to-pink-600",
-  "from-sky-500 to-blue-600",
+
+const userNavItems = [
+  { label: "Dashboard", to: "/dashboard" },
+  { label: "Find Workers", to: "/workers" },
+ 
 ];
-function gradientFor(id: string) {
-  const sum = id.split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
-  return MONOGRAM_GRADIENTS[sum % MONOGRAM_GRADIENTS.length];
+const workerItems =[
+ { label: "Dashboard", to: "/dashboard" },
+  { label: "My Bookings", to: "/booked/request" },
+
+]
+const LoginUserItems = [
+  { label: "Dashboard", to: "/dashboard" },
+  { label: "Find Workers", to: "/workers" },
+  { label: "My Bookings", to: "/booked/request" },
+ 
+];
+const AdminNavItems = [
+  { label: "Dashboard", to: "/dashboard" },
+  { label: "Audit Logs", to: "/audit" },
+];
+
+export default function Navbar({
+  user,
+  notificationCount = 0,
+}: HorizontalNavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const {logout} = useAuth();
+  const isRegularUser = user?.role === "customer" || user?.role === "worker";
+
+const handleLogout = () =>{
+  try{
+   
+    logout();
+
+  }catch(error){
+  console.log(error)
+  }
+ 
+
 }
 
-export function Navbar() {
-
-    const navigate = useNavigate();
   return (
-    <div>
-       <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-gray-200 bg-white/90 backdrop-blur-md">
-        <div className=" flex h-full max-w-[1800px] items-center justify-between px-4 lg:px-4">
-          {/* Brand */}
-          <div className="flex items-center gap-2 ">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
-              <Feather size={16} />
-            </div>
-            <span className="text-xl font-bold tracking-tight text-gray-900">
-              WeeConnect
-            </span>
+    <header className="fixed top-0 left-0 right-0 w-full z-50 bg-white shadow-md">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        {/* Logo */}
+        <Link to="/dashboard" className="flex shrink-0 items-center gap-2.5">
+          <img className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-[#00b386] to-[#0f766e] text-sm font-bold text-white shadow-sm"
+          src={logo}
+          />
+
+          <div>
+            <p className="text-base font-bold tracking-tight text-[#172b2a]">
+              Worker<span className="text-[#00a884]">Connect</span>
+            </p>
+            <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-slate-400">
+              Find skilled workers
+            </p>
           </div>
+        </Link>
 
-          {/* Search */}
-        
+        {/* Desktop menu */}
 
-          {/* Right side */}
-          <div className="flex items-center gap-3">
-           
-             <Link to={"/book/request"}>
-             <Bell size={20}/>
-            </Link>
-            <Link to={"/payment/notification"}>
-             <Accessibility size={20}/>
-            </Link>
+
+        <nav className="hidden items-center gap-7 lg:flex">
+          {!user ? userNavItems.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.to}
+              className={({ isActive }) =>
+                `border-b-2 py-[25px] text-sm font-medium transition ${
+                  isActive
+                    ? "border-[#00a884] text-[#007f67]"
+                    : "border-transparent text-slate-600 hover:text-[#007f67]"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          )):
+          (isRegularUser && user.role == "customer") ? 
+             LoginUserItems.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.to}
+              className={({ isActive }) =>
+                `border-b-2 py-[25px] text-sm font-medium transition ${
+                  isActive
+                    ? "border-[#00a884] text-[#007f67]"
+                    : "border-transparent text-slate-600 hover:text-[#007f67]"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          )):
+          (isRegularUser && user.role == "worker") ?
+          workerItems.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.to}
+              className={({ isActive }) =>
+                `border-b-2 py-[25px] text-sm font-medium transition ${
+                  isActive
+                    ? "border-[#00a884] text-[#007f67]"
+                    : "border-transparent text-slate-600 hover:text-[#007f67]"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))
+          
+          :
+          AdminNavItems.map((item)=>(
+            <NavLink
+              key={item.label}
+              to={item.to}
+              className={({ isActive }) =>
+                `border-b-2 py-[25px] text-sm font-medium transition ${
+                  isActive
+                    ? "border-[#00a884] text-[#007f67]"
+                    : "border-transparent text-slate-600 hover:text-[#007f67]"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))
+          
+        }
+        </nav>
+
+
+
+        {/* Right area */}
+        <div className="flex items-center gap-1 sm:gap-2">
+          <button
+            type="button"
+            aria-label="Search"
+            className="hidden rounded-full p-1.5 text-slate-500  transition hover:bg-teal-50 hover:text-[#007f67] sm:block"
+          >
+            {user ? 
+            <button
+  type="button"
+  onClick={handleLogout}
+  className="rounded-lg p-2 text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+  aria-label="Log out"
+>
+  <LogOut size={20} />
+</button>
+            :<p><Link to="/login">Login/Sign Up</Link></p> }
             
-           
-              
-            
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white">
-              <button> <Link to={`/profile`}>--</Link></button>
-             
-                            
-               {/* <div className="relative shrink-0">
-                    {user?.profileImage   ? (
-                      <img
-                        src={`http://localhost:5000${user?.profileImage}`}
-                        alt={user?.name}
-                        className={`block aspect-square h-12 w-12 rounded-full object-cover ring-2 ring-offset-2 ${ACCENT.ring}`}
-                      />
-                    ) : (
-                      <div
-                        className={`aspect-square flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br text-sm font-semibold text-white `}
-                      >
-                        {user?.name?.[0]?.toUpperCase() ?? "U"}
-                      </div>
-                    )}
-                  </div> */}
+          </button>
 
-            </div>
-          </div>
+{
+  isRegularUser && 
+  <NavLink
+  to="/book/request"
+  className="flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#0f766e]"
+>
+  <Send size={18} strokeWidth={1.8} />
+
+</NavLink>
+
+}
+
+{(isRegularUser && user.role == "worker") &&
+<>
+
+ <Link
+            to="/payment/notification"
+            aria-label="Notifications"
+            className="relative rounded-full p-2.5 text-slate-500 transition hover:bg-teal-50 hover:text-[#007f67]"
+          >
+            <Bell size={20} />
+
+            {notificationCount > 0 && (
+              <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full bg-[#00a884] px-1 text-[9px] font-bold text-white ring-2 ring-white">
+                {notificationCount > 9 ? "9+" : notificationCount}
+              </span>
+            )}
+          </Link>
+</>
+ 
+}
+          
+
+         
+
+          <Link
+            to="/profile"
+            className="ml-1 flex items-center gap-2 rounded-full border border-slate-200 py-1 pl-1 pr-2 transition hover:border-teal-300 hover:bg-teal-50"
+          >
+            {user?.profile_image ? (
+              <img
+                src={`http://localhost:5000${user.profile_image}`}
+                alt={user.name ?? "User"}
+                className="h-8 w-8 rounded-full object-cover"
+              />
+            ) : (
+              <div className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#00b386] to-[#0f766e] text-xs font-semibold text-white">
+                {user?.name?.[0]?.toUpperCase() ?? "U"}
+              </div>
+
+            )}
+
+            <ChevronDown
+              size={15}
+              className="hidden text-slate-500 sm:block"
+            />
+          </Link>
+
+          
         </div>
-      </header>
+      </div>
 
-    </div>
+      {/* Mobile menu */}
+      {menuOpen && (
+        <nav className="hidden items-center gap-7 lg:flex">
+          {!user ? userNavItems.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.to}
+              className={({ isActive }) =>
+                `border-b-2 py-[25px] text-sm font-medium transition ${
+                  isActive
+                    ? "border-[#00a884] text-[#007f67]"
+                    : "border-transparent text-slate-600 hover:text-[#007f67]"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          )):
+          (user?.role == "customer" || "worker" ) ? 
+             LoginUserItems.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.to}
+              className={({ isActive }) =>
+                `border-b-2 py-[25px] text-sm font-medium transition ${
+                  isActive
+                    ? "border-[#00a884] text-[#007f67]"
+                    : "border-transparent text-slate-600 hover:text-[#007f67]"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          )):
+          AdminNavItems.map((item)=>(
+            <NavLink
+              key={item.label}
+              to={item.to}
+              className={({ isActive }) =>
+                `border-b-2 py-[25px] text-sm font-medium transition ${
+                  isActive
+                    ? "border-[#00a884] text-[#007f67]"
+                    : "border-transparent text-slate-600 hover:text-[#007f67]"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))
+          
+        }
+        </nav>
+
+      )}
+    </header>
   );
 }
-
-export default Navbar;

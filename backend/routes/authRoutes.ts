@@ -27,7 +27,7 @@ export const loginSchema = z.object({
 
 router.post("/register",validate(registerSchema),register);
 router.post("/login",validate(loginSchema),login)
-router.post("/logout",logout)
+router.post("/logout",authenticate,logout)
 router.post("/refresh",refresh)
 
 router.patch("/role",authenticate , setRole);

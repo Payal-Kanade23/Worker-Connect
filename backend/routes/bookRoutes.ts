@@ -16,7 +16,7 @@ export const createBookingSchema = z.object({
   bookingDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected YYYY-MM-DD'),
   timeSlotId: z.number().int().positive(),
   serviceIds: z
-  .array(z.string().uuid())
+   .array(z.coerce.number().int().positive())
   .min(1, "Select at least one service"),
   description: z.string().max(1000).optional().default(''),
 });

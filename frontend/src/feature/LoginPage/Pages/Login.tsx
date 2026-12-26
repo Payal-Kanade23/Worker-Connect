@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { sharedSteps, workerPath , customerPath } from '../../../ui/FlowNode';
 import FlowNode from '../../../ui/FlowNode';
 import { useAuth } from '../../../context/authContext';
-
-
+import { Link } from 'react-router-dom';
+import logo from "../../../assets/work-connect-icon-line-illustration-vector.jpg"
 interface FormField{
     email?:string;
     password?:string;
@@ -102,8 +102,20 @@ export default function Login() {
       <main className="bg-paper flex items-center justify-center p-12">
         <div className="w-full max-w-sm">
           <div className="flex items-center gap-2.5 font-display font-semibold mb-10">
-            <span className="w-6 h-6 rounded-md bg-gradient-to-br from-amber to-teal" />
-            <span>Worker Connect</span>
+             <Link to="/dashboard" className="flex shrink-0 items-center gap-2.5">
+          <img className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-[#00b386] to-[#0f766e] text-sm font-bold text-white shadow-sm"
+          src={logo}
+          />
+
+          <div>
+            <p className="text-base font-bold tracking-tight text-[#172b2a]">
+              Worker<span className="text-[#00a884]">Connect</span>
+            </p>
+            <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-slate-400">
+              Find skilled workers
+            </p>
+          </div>
+        </Link>
           </div>
 
           <h2 className="font-display text-2xl mb-1">Welcome back</h2>

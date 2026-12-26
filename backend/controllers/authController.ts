@@ -67,7 +67,7 @@ export async function register(req:Request,res:Response):Promise<void>{
          await issueTokens(res , {id:user.id,role:user.role as ROLES , name:user.name , email:user.email})
 
           const permissions = ROLE_PERMISSIONS[role  as ROLES];
-          console.log(permissions)
+         
         
 
         res.status(201).json({
@@ -162,7 +162,7 @@ try{
 
 }catch(err){
   console.error(err);
-    res.status(500).json({ error: 'Login failed' });
+    res.status(500).json({ error: 'Login failed' +err});
 }
 } 
 
@@ -172,11 +172,13 @@ export async function logout(req:Request, res:Response):Promise<void>{
     try{
       const decoded = jwt.verify(token , process.env.JWT_REFRESH_SECRET as string ) as {id:string}
       await revokeRefreshToken(decoded.id , token)
+       
     }catch{
             // token was already invalid/expired — nothing to revoke
 
     }
   }
+  
    res.clearCookie('access_token', ACCESS_COOKIE_OPTIONS);
   res.clearCookie('refresh_token', REFRESH_COOKIE_OPTIONS);
   res.json({success:true, message: 'Logged out' });
@@ -233,6 +235,21 @@ export async function refresh(req: Request, res: Response): Promise<void> {
       maxAge: 15 * 60 * 1000, // 15 minutes
     });
 
+    logActivity({
+        userId: user?.id! ?? null,
+        userEmail: user?.email ?? null,
+        action:"refresh token",
+        entityType:"user",
+        entityId: user.id ,
+        description: `${req.method} ${req.originalUrl}`,
+        ipAddress: req.ip,
+        userAgent: req.get('user-agent'),
+        metadata: {
+          params: req.params,
+          query: req.query,
+        },
+      });
+
     res.json({
       message: "Token refreshed",
     });
@@ -270,7 +287,20 @@ export async function setRole(req: Request, res: Response): Promise<void> {
     const updated = await setUserRole(req.jwtUser!.id, role);
     await createProfileForRole(updated.id, role);
     await issueTokens(res, updated); // re-issue so the token carries the real role now
-
+    logActivity({
+        userId: existing?.id! ?? null,
+        userEmail: existing?.email ?? null,
+        action:"Role Updated",
+        entityType:"user",
+        entityId: existing.id ,
+        description: `${req.method} ${req.originalUrl}`,
+        ipAddress: req.ip,
+        userAgent: req.get('user-agent'),
+        metadata: {
+          params: req.params,
+          query: req.query,
+        },
+      });
     res.json({success:true,message:"Profile role updated", data:{ id: updated.id, role: updated.role} });
   } catch (err) {
     res.status(500).json({ error: 'Failed to set role'+err });
@@ -313,9 +343,7 @@ export const getLoggeduser = async(req:Request,res:Response) =>{
 
 export async function update_user(req:Request,res:Response):Promise<void>{
     try{
-        const data
-= req.body;
-console.log(data)
+        const data = req.body;
         const userId = req.jwtUser?.id;
         const role = req.jwtUser?.role;
         const existing = await findUserById(userId!)
@@ -332,8 +360,21 @@ console.log(data)
 
   
           const permissions = ROLE_PERMISSIONS[role  as ROLES];
-          console.log(permissions)
         
+        logActivity({
+        userId: user?.id! ?? null,
+        userEmail: user?.email ?? null,
+        action:"update user",
+        entityType:"user",
+        entityId: existing.id ,
+        description: `${req.method} ${req.originalUrl}`,
+        ipAddress: req.ip,
+        userAgent: req.get('user-agent'),
+        metadata: {
+          params: req.params,
+          query: req.query,
+        },
+      });
 
         res.status(201).json({
             success:true,
@@ -347,20 +388,7 @@ console.log(data)
             }
            
         })
-          logActivity({
-                  userId: user?.id ?? null,
-                  userEmail: user?.email ?? null,
-                  action:"register",
-                  entityType:"user",
-                  entityId: user.id,
-                  description: `${req.method} ${req.originalUrl}`,
-                  ipAddress: req.ip,
-                  userAgent: req.get('user-agent'),
-                  metadata: {
-                    params: req.params,
-                    query: req.query,
-                  },
-                });
+          
 
     }catch(err){
         console.error(err);

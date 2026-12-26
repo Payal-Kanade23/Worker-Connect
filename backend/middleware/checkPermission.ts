@@ -3,7 +3,6 @@ import { Request,Response,NextFunction } from "express";
 export const checkPermission = (permission:PERMISSIONS)=>{
     return(req:Request , res:Response , next:NextFunction) =>{
         const role = req.jwtUser?.role;
-        console.log("role------",req.user)
 
         if(!role){
             return res.status(401).json({

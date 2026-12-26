@@ -1,15 +1,30 @@
 import { Request, Response } from "express";
 import { addRequest, findBookRequestByBId, findRequestByCustomer, findRequestForWorker, setAcceptRequest, setRejectRequest } from "../models/Book.js";
 import { findUserById, getCustomerId, getWorkerId } from "../models/User.js";
-
+import { logActivity } from "../models/ActivityLogger.js";
 
 export const bookRequest = async(req:Request, res:Response) =>{
   try{
 
   const currentUser = req.jwtUser?.id;  
   const {workerId , bookingDate , timeSlotId , serviceIds ,description} = req.body;
-  console.log(currentUser)
+
   const result = await addRequest(currentUser!, workerId, bookingDate , timeSlotId, serviceIds ,description);
+
+  logActivity({
+                  userId: currentUser ?? null,
+                  userEmail: req.jwtUser?.email ?? null,
+                  action:"request service ",
+                  entityType:"customer",
+                  entityId: currentUser,
+                  description: `${req.method} ${req.originalUrl}`,
+                  ipAddress: req.ip,
+                  userAgent: req.get('user-agent'),
+                  metadata: {
+                    params: req.params,
+                    query: req.query,
+                  },
+                });
   return res.status(201).json({
     success:true,
     message:"request sent successfully",
@@ -22,6 +37,7 @@ export const bookRequest = async(req:Request, res:Response) =>{
     }
     
   })
+  
   }catch(error:any){
     console.log("error:",error.message)
     res.status(500).json({
@@ -37,8 +53,21 @@ export const acceptRequest = async(req:Request, res:Response)=>{
   const bookingId = req.params.bookingId as string;
   try{
   const result = await setAcceptRequest(bookingId,currentUser!);
-  console.log("resut:",result);
 
+    logActivity({
+                  userId: currentUser ?? null,
+                  userEmail: req.jwtUser?.email ?? null,
+                  action:"accepted service request ",
+                  entityType:"Worker",
+                  entityId: currentUser,
+                  description: `${req.method} ${req.originalUrl}`,
+                  ipAddress: req.ip,
+                  userAgent: req.get('user-agent'),
+                  metadata: {
+                    params: req.params,
+                    query: req.query,
+                  },
+                });
   return res.status(201).json({
     success:true,
     message:"request accepted successfully",
@@ -64,8 +93,21 @@ export const rejectRequest = async(req:Request, res:Response)=>{
   const reason = req.body.reason ;
   try{
   const result = await setRejectRequest(bookingId,reason);
-  console.log("resut:",result);
 
+  logActivity({
+                  userId: currentUser ?? null,
+                  userEmail: req.jwtUser?.email ?? null,
+                  action:"rejected service request ",
+                  entityType:"Worker",
+                  entityId: currentUser,
+                  description: `${req.method} ${req.originalUrl}`,
+                  ipAddress: req.ip,
+                  userAgent: req.get('user-agent'),
+                  metadata: {
+                    params: req.params,
+                    query: req.query,
+                  },
+                });
   return res.status(201).json({
     success:true,
     message:"request rejected successfully",

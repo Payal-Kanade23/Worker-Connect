@@ -5,6 +5,7 @@ import { razorpay } from "../config/razorpay.js";
 import { pool } from "../config/db.js";       // your existing pg Pool
 import { authenticate } from "../middleware/auth.js";// your existing auth
 import { getAmountDueForBooking } from "../services/booking.js";
+import { logActivity } from "../models/ActivityLogger.js";
 const router = Router();
 
 // 1) Create order
@@ -19,6 +20,8 @@ router.post("/create-order", authenticate, async (req, res) => {
     if (due.amountPaise < 100) return res.status(400).json({ error: "Invalid amount" });
 
     const newAmountPaise = Math.round(due.amountPaise * 100);
+
+    
     const order = await razorpay.orders.create({
       amount: newAmountPaise,
       currency: "INR",
@@ -31,6 +34,22 @@ router.post("/create-order", authenticate, async (req, res) => {
        VALUES ($1, $2, $3, $4, 'INR')`,
       [req.jwtUser!.id, bookingId, order.id, newAmountPaise]
     );
+
+     logActivity({
+                          userId: req.jwtUser?.id ?? null,
+                          userEmail: req.jwtUser?.email ?? null,
+                          action:"Payment successful!",
+                          entityType:"Customer",
+                          entityId: req.jwtUser?.id,
+                          description: `${req.method} ${req.originalUrl}`,
+                          ipAddress: req.ip,
+                          userAgent: req.get('user-agent'),
+                          metadata: {
+                            params: req.params,
+                            query: req.query,
+                          },
+                        });
+
 
     res.json({ id: order.id, amount: order.amount, currency: order.currency });
   } catch (err: any) {
@@ -60,9 +79,10 @@ router.post("/verify", authenticate, async (req, res) => {
     expected.length === razorpay_signature.length &&
     crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(razorpay_signature));
 
+
   if (!valid) return res.status(400).json({ success: false });
 
-
+  
   res.json({ success: true ,
     message:"Payment verified successfully!",
    

@@ -1,6 +1,8 @@
 import type { Worker } from "../type/types.js";
 import { PoolClient } from "pg";
+
 export function generateWorkerSlots(worker:Worker) {
+
   const totalHours = worker.employment_type === 'part_time'
     ? worker.hour_per_day
     : 8;
@@ -15,7 +17,7 @@ export function generateWorkerSlots(worker:Worker) {
     const end = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
     slots.push({ start_time: start, end_time: end });
   }
-    console.log(slots);
+   
 
   return slots;
  // e.g. part_time hour_per_day=4 → 2 objects; full_time 9-5 → 4 objects

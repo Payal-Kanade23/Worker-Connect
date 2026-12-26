@@ -75,7 +75,7 @@ export const getLogs = async (req: Request, res: Response) => {
     res.json(response);
   } catch (err) {
     console.error('Failed to fetch activity logs:', err);
-    res.status(500).json({ error: 'Failed to fetch activity logs' });
+    res.status(500).json({ error: 'Failed to fetch activity logs'+err });
   }
 }
 

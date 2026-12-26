@@ -1,9 +1,8 @@
 import { pool } from "../config/db.js";
-import type { service_type, User , UserRole, worker_service} from '../type/types.js'
+import type {  User , UserRole} from '../type/types.js'
 import type{ Worker } from "../type/types.js";
 
 export async function findUserByEmail(email:string):Promise<User | null>{
-  console.log("==",email)
     const result = await pool.query('SELECT * FROM users WHERE email = $1',[email]);
     return result.rows[0] ?? null;
 
@@ -329,7 +328,7 @@ export const getWorkerId=async(user_id:string) =>{
     SELECT * 
      from worker_profiles
       WHERE user_id = $1`,[user_id]);
-   console.log("result:",result.rows[0])
+ 
     return result.rows[0];
 }
 
@@ -340,7 +339,7 @@ export const getCustomerId=async(user_id:string) =>{
      from customer_profiles
       WHERE user_id = $1`,[user_id]);
  
-      console.log("customer id fetch:",result.rows[0])
+     
     return result.rows[0];
 }
 
@@ -352,7 +351,7 @@ export const findUserByCustomerId = async(c_id:string)=>{
      JOIN customer_profiles c ON c.user_id = u.id   
       WHERE c.id = $1`,[c_id]);
  
-      console.log("customer id fetch:",result.rows[0])
+     
     return result.rows[0];
 }
 
@@ -363,7 +362,6 @@ export const findUserByWorkerId = async(w_id:string)=>{
      JOIN worker_profiles w ON w.user_id = u.id   
       WHERE w.id = $1`,[w_id]);
  
-      console.log("customer id fetch:",result.rows[0])
     return result.rows[0];
 }
  

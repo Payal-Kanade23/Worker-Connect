@@ -105,14 +105,14 @@ function renderHeader(doc: PDFKit.PDFDocument, invoice: any, b_id: string) {
     .fillColor(COLORS.primary)
     .fontSize(20)
     .font("Helvetica-Bold")
-    .text("WeeConnect", PAGE_MARGIN, PAGE_MARGIN);
+    .text("WorkerConnect", PAGE_MARGIN, PAGE_MARGIN);
 
   doc
     .fillColor(COLORS.muted)
     .fontSize(9)
     .font("Helvetica")
     .text("123 Business Street, Surat, Gujarat, India", PAGE_MARGIN, PAGE_MARGIN + 26)
-    .text("weeconnect@gmail.com  |  +91 4512894758", PAGE_MARGIN, PAGE_MARGIN + 40);
+    .text("workerconnect@gmail.com  |  +91 4512894758", PAGE_MARGIN, PAGE_MARGIN + 40);
 
   // INVOICE title + meta (right)
   doc

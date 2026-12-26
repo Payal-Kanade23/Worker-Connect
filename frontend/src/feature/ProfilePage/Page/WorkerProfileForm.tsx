@@ -10,6 +10,8 @@ import {
   Clock,
   Navigation,
   Save,
+  ActivitySquare,
+  FileText,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { editProfile, type editData } from "../api/profile.api";
@@ -62,26 +64,26 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+<div className="min-h-screen bg-[#f4f8f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
 
         {/* Main Card */}
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+<div className="overflow-hidden rounded-2xl border border-teal-950/10 bg-white shadow-sm">
 
           {/* Header */}
-          <div className="border-b border-gray-100 bg-gradient-to-r from-blue-50 to-purple-50 px-6 py-6 sm:px-8">
+<div className="border-b border-teal-950/10 bg-teal-800 px-6 py-6 sm:px-8">
             <div className="flex items-center gap-4">
 
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100">
-                <Briefcase className="h-6 w-6 text-blue-600" />
+                <Briefcase className="h-6 w-6 text-teal-600" />
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900">
+                <h2 className="text-xl font-bold text-white">
                   Edit Worker Profile
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-slate-100">
                   Update your personal and professional information
                 </p>
               </div>
@@ -98,14 +100,24 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
             {/* Personal Information */}
             <section>
               <div className="mb-5">
-                <h3 className="text-base font-semibold text-gray-900">
+               <div className="mb-5 flex items-center gap-3">
+                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100">
+                  <User className="h-5 w-5 text-teal-600" />
+                    
+                </div>
+                <div>
+
+                <h3 className="text-base font-semibold text-[#1f2933]">
                   Personal Information
                 </h3>
 
                 <p className="mt-1 text-sm text-gray-500">
                   Keep your contact details up to date.
                 </p>
+                </div>
               </div>
+              
+              
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
@@ -113,13 +125,12 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                 <div>
                   <label
                     htmlFor="name"
-                    className="mb-2 block text-sm font-medium text-gray-700"
-                  >
+className="mb-2 block text-sm font-medium text-[#374151]">                  
                     Full Name
                   </label>
 
                   <div className="relative">
-                    <User className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+<User className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
 
                     <input
                       id="name"
@@ -128,8 +139,7 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                       value={form.name}
                       onChange={handleChange}
                       placeholder="Enter your name"
-                      className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    />
+className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-[#1f2933] outline-none transition placeholder:text-slate-400 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100"                    />
                   </div>
                 </div>
 
@@ -152,11 +162,12 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                       value={form.phone}
                       onChange={handleChange}
                       placeholder="Enter phone number"
-                      className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-[#1f2933] outline-none transition placeholder:text-slate-400 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100"
                     />
                   </div>
                 </div>
 
+              </div>
               </div>
             </section>
 
@@ -164,7 +175,7 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
             <section>
               <div className="mb-5 flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100">
-                  <Briefcase className="h-5 w-5 text-blue-600" />
+                  <FileText className="h-5 w-5 text-teal-600" />
                 </div>
 
                 <div>
@@ -234,8 +245,7 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                       value={form.hourly_rate}
                       onChange={handleChange}
                       placeholder="e.g. 500"
-                      className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    />
+className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-[#1f2933] outline-none transition placeholder:text-slate-400 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100"                    />
                   </div>
                 </div>
 
@@ -260,8 +270,7 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                       value={form.hour_per_day}
                       onChange={handleChange}
                       placeholder="e.g. 8"
-                      className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    />
+className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-[#1f2933] outline-none transition placeholder:text-slate-400 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100"                    />
                   </div>
                 </div>
 
@@ -283,8 +292,7 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                       name="available_from"
                       value={form.available_from}
                       onChange={handleChange}
-                      className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    />
+className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-[#1f2933] outline-none transition placeholder:text-slate-400 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100"                    />
                   </div>
                 </div>
 
@@ -306,8 +314,7 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                       name="available_to"
                       value={form.available_to}
                       onChange={handleChange}
-                      className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    />
+className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-[#1f2933] outline-none transition placeholder:text-slate-400 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100"                    />
                   </div>
                 </div>
                 </div>
@@ -332,8 +339,7 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                       value={form.service_radius_km}
                       onChange={handleChange}
                       placeholder="e.g. 10"
-                      className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    />
+className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-[#1f2933] outline-none transition placeholder:text-slate-400 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100"                    />
                   </div>
 
                   <p className="mt-1.5 text-xs text-gray-400">
@@ -363,8 +369,7 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                                         value={form.latitude}
                                         onChange={handleChange}
                                         placeholder="e.g. 21.1702"
-                                        className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
-                                      />
+className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-[#1f2933] outline-none transition placeholder:text-slate-400 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100"                                      />
                                     </div>
                                   </div>
                 
@@ -388,8 +393,7 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
                                         value={form.longitude}
                                         onChange={handleChange}
                                         placeholder="e.g. 72.8311"
-                                        className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
-                                      />
+className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-[#1f2933] outline-none transition placeholder:text-slate-400 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100"                                      />
                                     </div>
                                   </div>
 
@@ -399,24 +403,21 @@ const WorkerProfileForm: React.FC<Props> = ({ user }) => {
             {/* Save Buttons */}
             <div className="flex flex-col-reverse gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:justify-end">
 
-              <button
-                type="button"
-                className="rounded-xl border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
-              >
-                <Link to="/profile">
-                  Cancel
-                </Link>
-              
-              </button>
+             <button
+  type="button"
+  className="rounded-xl border border-teal-950/15 px-5 py-3 text-sm font-semibold text-[#374151] transition hover:bg-teal-50 hover:text-[#0f766e]"
+>
+  <Link to="/profile">Cancel</Link>
+</button>
 
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-              >
-                <Save className="h-4 w-4" />
-                Save Changes
-              </button>
 
+<button
+  type="submit"
+  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f766e] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#115e59] focus:outline-none focus:ring-2 focus:ring-[#14b8a6] focus:ring-offset-2"
+>
+  <Save className="h-4 w-4" />
+  Save Changes
+</button>
             </div>
 
           </form>

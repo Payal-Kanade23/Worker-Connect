@@ -88,7 +88,9 @@ const handleClose = () => setSelectedItem(null);
   
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6">
+    <div className='bg-[#F0FAF9] min-h-screen w-full'>
+
+    <div className="mx-auto h-full max-w-5xl px-4 py-6  ">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-base font-semibold text-gray-900">Your requests</h2>
         <div className="flex gap-1">
@@ -138,6 +140,7 @@ const handleClose = () => setSelectedItem(null);
         
         }
       </div>
+    </div>
     </div>
   );
 }

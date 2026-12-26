@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { pool } from "../config/db.js";
+import { logActivity } from "../models/ActivityLogger.js";
 export async function getNotifications(
     req: Request,
     res: Response
@@ -71,6 +72,20 @@ export async function markNotificationRead(
             return;
         }
 
+        logActivity({
+                          userId: userId ?? null,
+                          userEmail: req.jwtUser?.email ?? null,
+                          action:"notification delivered ",
+                          entityType:"Worker",
+                          entityId: userId,
+                          description: `${req.method} ${req.originalUrl}`,
+                          ipAddress: req.ip,
+                          userAgent: req.get('user-agent'),
+                          metadata: {
+                            params: req.params,
+                            query: req.query,
+                          },
+                        });
         res.status(200).json({
             message: "Notification marked as read"
         });
