@@ -2,7 +2,6 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
 import { useAuth } from "../context/authContext";
-import Chatbot from "./Chatbot";
 import Chat from "./Chat";
 function AppLayout() {
   // replace with your logged-in user state/context

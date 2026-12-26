@@ -12,7 +12,7 @@ export default function ChooseRolePage() {
     setError(null);
     try {
       const res = await selectRole({role})
-      toast.success("Profile updated !"+resr) ;
+      toast.success("Profile updated !"+res) ;
       window.location.href = '/dashboard';
     } catch (err: any) {
       setError(err?.response?.data?.error ?? 'Something went wrong.');
