@@ -5,7 +5,6 @@ import robot from "../assets/robot-head-with-speech-bubble-blue-circle-white-bac
 import {
   AlertCircle,
   Bot,
-  MessageCircle,
   RotateCcw,
   Send,
   X,
@@ -29,7 +28,6 @@ type ChatResponse = {
   
 };
 
-const API_URL = "http://127.0.0.1:5000/api";
 const MAX_LENGTH = 1000;
 
 
@@ -125,6 +123,7 @@ export default function Chat() {
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
+      console.log(history)
 
       setLoading(true);
       setError("");

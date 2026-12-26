@@ -2,14 +2,11 @@ import { useState } from "react";
 import {
   Bell,
   ChevronDown,
-  Menu,
-  Search,
-  LogIn,
+  
   LogOut,
   Send,
-  X,
+
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import { Link, NavLink } from "react-router-dom";
 import { useAuth, type CurrentUser } from "../context/authContext";
 import logo from "../assets/work-connect-icon-line-illustration-vector.jpg"
@@ -54,6 +51,7 @@ const handleLogout = () =>{
   try{
    
     logout();
+    setMenuOpen(false)
 
   }catch(error){
   console.log(error)

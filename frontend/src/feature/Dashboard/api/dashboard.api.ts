@@ -1,5 +1,4 @@
-import API, { type Role } from "../../../api";
-import type { User } from "../../../api";
+import API from "../../../api";
 
 export interface Service{
   id:string;

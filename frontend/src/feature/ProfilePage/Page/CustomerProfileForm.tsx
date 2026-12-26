@@ -1,9 +1,8 @@
 
 import React, { useState } from "react";
 import type { CurrentUser } from "../../../context/authContext";
-import API from "../../../api";
 import { useAuth } from "../../../context/authContext";
-import { User, Phone, MapPin, Navigation, Save, Briefcase, LocateIcon } from "lucide-react";
+import { User, Phone, MapPin, Navigation, Save, Briefcase } from "lucide-react";
 import { editProfile } from "../api/profile.api";
 import type { editData } from "../api/profile.api";
 import { useNavigate } from "react-router-dom";

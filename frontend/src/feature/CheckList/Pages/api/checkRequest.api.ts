@@ -1,13 +1,6 @@
 import API from "../../../../api";
 
-interface InvoiceResponse{
-    success:boolean,
-    message:string,
-    data: {
-        id: number,
-        invoice_number:string
-    }
-}
+
 export const createInvoice = async (bookingId: string) => {
   
     const response = await API.post(

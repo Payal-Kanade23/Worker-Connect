@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAuth } from '../../../context/authContext';
 import Profile from './Profile';
 function LoadProfile() {

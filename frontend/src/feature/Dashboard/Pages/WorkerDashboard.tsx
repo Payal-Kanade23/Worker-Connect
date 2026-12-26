@@ -4,7 +4,6 @@ import { get_worker, type Worker } from "../api/dashboard.api";
 
 import WorkerAvatarCarousel from "./WorkerCarousel";
 import AboutPage from "../../../ui/AboutPage";
-import CitationsPage from "../../../ui/Footer";
 import Footer from "../../../ui/Footer";
 const cardThemes = [
   "bg-[radial-gradient(ellipse_at_82%_42%,#1ba69c_0%,#075e59_48%,#12302f_100%)]",

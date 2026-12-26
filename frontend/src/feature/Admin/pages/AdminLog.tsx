@@ -4,7 +4,7 @@
 // Assumes you have a way to attach auth (cookie session or Authorization
 // header) to fetch calls — adjust API_BASE and the fetch options as needed.
 
-import React, { useEffect, useState, useCallback, Fragment } from 'react';
+import  { useEffect, useState, useCallback, Fragment } from 'react';
 import { getAuditLogs, type ActivityLog } from '../api/admin.api';
 
 import type { Filters } from '../api/admin.api';
@@ -45,7 +45,7 @@ export default function AdminLogs() {
   });
 
   const [expandedRow, setExpandedRow] = useState<number | null>(null);
-
+ 
   const fetchLogs = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -61,7 +61,9 @@ const data = await getAuditLogs(params); // ✅ matches Filters
       setLogs(data.logs);
       setTotalPages(data.pagination.totalPages);
       setTotal(data.pagination.total);
+       setActions(data.logs.actions);
     } catch (err) {
+     
       setError(err instanceof Error ? err.message : 'Failed to load logs');
     } finally {
       setLoading(false);

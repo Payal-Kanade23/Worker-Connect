@@ -1,4 +1,3 @@
-import React from 'react';
 import robot from "../assets/robot-head-with-speech-bubble-blue-circle-white-background-chat-bot-logo-design-concept_418020-500.avif"
 import { Link } from 'react-router-dom';
 function Chatbot() {

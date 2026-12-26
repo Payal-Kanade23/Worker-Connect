@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import  { useState, useEffect, useMemo, useRef } from 'react';
 import type { FetchData } from '../../BookRequest/api/bookRequest.api';
 import { getBookRequest } from '../../BookRequest/api/bookRequest.api';
 import { useAuth } from '../../../context/authContext';
@@ -71,6 +71,7 @@ function ChekedRequest() {
       const res = await createInvoice(item.id)
       toast.success(res.message)
       const res2 = await downloadInvoice(res.data.id , item.customer_id , item.worker_id , item.id)
+      console.log(res2)
     }catch(error){
       console.log(error);
     }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import {  useState } from 'react';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import { sharedSteps, workerPath , customerPath } from '../../../ui/FlowNode';
@@ -71,7 +71,7 @@ if (!Object.values(ROLES).includes(form.role)) {
     setLoading(true);
     try {
      const  res = await registerUser(form)
-      toast("Login Successfully!")
+      toast("Login Successfully!"+res)
       navigate("/dashboard");
     } catch (err: any) {
       setError(err?.response?.data?.error ?? 'Something went wrong. Try again.');

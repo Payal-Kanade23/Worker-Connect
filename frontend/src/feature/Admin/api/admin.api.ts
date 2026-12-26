@@ -1,9 +1,11 @@
 import API from "../../../api";
 export interface ActivityLog {
+   actions: string[];
   id: number;
   user_id: number | null;
   user_email: string | null;
-  action: string;
+ 
+  
   entity_type: string | null;
   entity_id: string | null;
   description: string | null;

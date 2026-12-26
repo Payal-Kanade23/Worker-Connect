@@ -17,6 +17,7 @@ export default function RequestCard({ item, role, onPay, onView,onInvoice,onPaym
   const isPayable = ( item?.status === 'accepted') ;
   const isPaymentSuccess = ( item?.status === 'Completed')
   const otherParty = role === 'worker' ? item?.customer_name : item?.worker_name;
+  console.log(onPay)
 
   return (
     <div className="w-[300px] flex flex-col shrink-0 snap-center rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">

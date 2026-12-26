@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import {  useState } from 'react';
 import toast from 'react-hot-toast';
 import { loginUser } from '../api/login.api';
 import { useNavigate } from 'react-router-dom';
@@ -44,7 +44,7 @@ export default function Login() {
     try {
       console.log("email:",email)
       const  res = await loginUser({email , password})
-      toast("Login Successfully!")
+      toast("Login Successfully!"+res)
       navigate("/dashboard");
       refreshUser()
     } catch (err: any) {

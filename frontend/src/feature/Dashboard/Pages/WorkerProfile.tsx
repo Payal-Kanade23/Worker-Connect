@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, {  useState, useEffect } from "react";
 import type { LucideIcon } from "lucide-react";
 import { get_one_worker } from "../api/dashboard.api";
 import { Link } from "react-router-dom";
@@ -14,7 +14,7 @@ import {
   Briefcase,
   Wallet,
   CalendarDays,
-  Navigation,
+
   CircleDot,
   Wrench,
   Zap,
@@ -166,7 +166,6 @@ const Field = ({ icon: Icon, label, value }:FieldProps) => (
 /* ------------------------------------------------------------------ */
 
 const WorkerDetail = ({ worker }: { worker: Worker }) => {
-  const navigate = useNavigate();
 
   return (
     <div

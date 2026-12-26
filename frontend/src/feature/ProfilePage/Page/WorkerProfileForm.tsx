@@ -10,7 +10,6 @@ import {
   Clock,
   Navigation,
   Save,
-  ActivitySquare,
   FileText,
 } from "lucide-react";
 import toast from "react-hot-toast";
