@@ -61,7 +61,11 @@ const data = await getAuditLogs(params); // ✅ matches Filters
       setLogs(data.logs);
       setTotalPages(data.pagination.totalPages);
       setTotal(data.pagination.total);
-       setActions(data.logs.actions);
+      const uniqueActions = [
+      ...new Set(data.logs.map((log) => log.action))
+    ];
+
+    setActions(uniqueActions);
     } catch (err) {
      
       setError(err instanceof Error ? err.message : 'Failed to load logs');

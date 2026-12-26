@@ -1,6 +1,6 @@
 import API from "../../../api";
 export interface ActivityLog {
-   actions: string[];
+   action: string;
   id: number;
   user_id: number | null;
   user_email: string | null;
